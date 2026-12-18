@@ -103,6 +103,8 @@ section a:hover,.notes button:hover{color:#fff;background:#6a55a7}
 .project img{width:31%;max-height:144px;object-fit:contain;border-radius:8px}
 .project h2{font-size:20px;margin:4px 0 7px;line-height:1.25}
 .project p{font-size:14px;margin:0}
+.project .authors{color:var(--muted);line-height:1.5;margin:0 0 9px}
+.authors strong{font-weight:700;color:var(--text);white-space:nowrap}
 .portrait{float:right;width:95px;height:95px;border-radius:50%;object-fit:cover;margin:0 0 12px 20px}
 #display{position:relative;height:clamp(155px,29vh,285px);margin:0 0 20px;border-radius:20px;background:var(--preview);overflow:hidden}
 #display canvas{width:100%;height:100%;touch-action:none;cursor:grab;display:block}

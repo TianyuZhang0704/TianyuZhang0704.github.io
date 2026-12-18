@@ -34,7 +34,7 @@ const games=[
     'My finalist submission includes the creative brief, design document and presentation. Look for the Ghost in the Shell reference in the character’s costume studies.',
     '这是我入围 Ubisoft Toronto NEXT 2023 游戏设计决赛的方案，包含创意简报、设计文档和演示稿。角色服装参考板里还藏着《攻壳机动队》。',
     github+'/Ubisoft-Toronto-Next-2023-Game-Design'],
-  ['DoodleJump','CSC258 · Assembly',null,
+  ['DoodleJump','CSC258 · Assembly','DoodleJump.jpg',
     'I built this vertical platformer in assembly for a computer organization course. The repository includes my source code and screenshots.',
     '我在计算机组成课程中用汇编语言实现的纵向跳跃游戏。仓库里保留了源代码和游戏截图。',
     github+'/DoodleJump']
@@ -42,22 +42,32 @@ const games=[
 const papers=[
   ['FocusAdapt','UIST 2026 · Best Poster','FocusAdapt.png',
     'How can a headset hide a distraction without hiding something useful? FocusAdapt uses gaze and scene context to decide what stays visible.',
-    '头显怎样才能隐藏干扰物，又不遮住有用的东西？FocusAdapt 结合视线和场景信息，决定哪些物体应该留在视野里。','https://doi.org/10.1145/3830397.3841867'],
+    '头显怎样才能隐藏干扰物，又不遮住有用的东西？FocusAdapt 结合视线和场景信息，决定哪些物体应该留在视野里。','https://doi.org/10.1145/3830397.3841867',
+    ['Tianyu Zhang', 'Shutong Wu', 'Jiankun Yang', 'Zhen Bai', 'Yukang Yan']],
+  ['A Systematic Review of Analogy Generation and Evaluation: Methods, Metrics, and Challenges','Findings of EMNLP 2026','emnlp-prisma.png',
+    'We reviewed four decades of research on how people and machines generate analogies and how researchers judge their quality.',
+    '我们系统回顾了四十年来的研究，梳理人和机器如何生成类比，以及研究者如何评估类比的质量。','https://aclanthology.org/2026.findings-emnlp.463/',
+    ['Shutong Wu*', 'Tianyu Zhang*', 'Hecong Wang', 'Yang Lu', 'Jiankun Yang', 'Jiamu Tang', 'Zhen Bai']],
   ['Capability at a Glance','CHI 2026','capability.png',
     'We studied how the appearance of a VR avatar can tell people which actions it makes possible, even before they try them.',
-    '在动手尝试之前，用户能否从虚拟化身的外观判断自己能做什么？我们据此提出了 VR 化身的设计指南。','https://doi.org/10.1145/3772318.3790609'],
+    '在动手尝试之前，用户能否从虚拟化身的外观判断自己能做什么？我们据此提出了 VR 化身的设计指南。','https://doi.org/10.1145/3772318.3790609',
+    ['Yang Lu', 'Tianyu Zhang', 'Jiamu Tang', 'Yanna Lin', 'Jiankun Yang', 'Longyu Zhang', 'Shijian Luo', 'Yukang Yan']],
   ['Adaptique','UIST 2025','adaptique.jpg',
     'A system for adapting object selection in VR as the context and the demands of a task change.',
-    '在 VR 中，任务要求和周围环境会随时改变。Adaptique 会据此动态调整选取物体的交互方式。','https://doi.org/10.1145/3746059.3747790'],
+    '在 VR 中，任务要求和周围环境会随时改变。Adaptique 会据此动态调整选取物体的交互方式。','https://doi.org/10.1145/3746059.3747790',
+    ['Chao-Jung Lai', 'Mauricio Sousa', 'Tianyu Zhang', 'Ludwig Sidenmark', 'Tovi Grossman']],
   ['Who is to Blame','CSCW 2025','who2blame.jpg',
     'A review of the communication and coordination problems designers and developers encounter when they build software together.',
-    '这篇综述梳理了设计师与开发者在共同构建软件时遇到的沟通和协作问题，以及改善协作的机会。','https://doi.org/10.1145/3711105'],
+    '这篇综述梳理了设计师与开发者在共同构建软件时遇到的沟通和协作问题，以及改善协作的机会。','https://doi.org/10.1145/3711105',
+    ['Shutong Zhang', 'Tianyu Zhang', 'Jinghui Cheng', 'Shurui Zhou']],
   ['Desk2Desk','UIST 2024','d2d.jpg',
     'We bring two distant workspaces together in mixed reality so collaborators can sit side by side, even when their physical desks differ.',
-    '两张相隔很远、布置各异的书桌，如何变成并肩工作的空间？我们用混合现实和布局优化把它们连接起来。','https://doi.org/10.1145/3654777.3676339'],
+    '两张相隔很远、布置各异的书桌，如何变成并肩工作的空间？我们用混合现实和布局优化把它们连接起来。','https://doi.org/10.1145/3654777.3676339',
+    ['Ludwig Sidenmark', 'Tianyu Zhang', 'Leen Al Lababidi', 'Jiannan Li', 'Tovi Grossman']],
   ['On-body microphones','WO2024138600A1 · 2024',null,
     'A patent application on using wearable microphones to improve audio playback and voice interaction with smart devices.',
-    '一项利用穿戴式麦克风改善智能设备音频播放和语音交互的专利申请。','https://patents.google.com/patent/WO2024138600A1/en']
+    '一项利用穿戴式麦克风改善智能设备音频播放和语音交互的专利申请。','https://patents.google.com/patent/WO2024138600A1/en',
+    ['Qiang Xu', 'Ting Li', 'Zhe Liu', 'Chenhe Li', 'Tianyu Zhang'],'patent']
 ]
 export const collection={
   bass:['Music','音乐','Four strings, a white body and a pearly pickguard. The model is based on the bass I played in a photo taken under blue stage lights. Try the open strings below, from low E to G.',
@@ -80,9 +90,21 @@ export function content(key,cn,showRecording=false){
   const label=k=>labels[k][Number(cn)]
   const link=(url,name)=>`<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`
   const heading=(category,name)=>`<small>${category}</small><h1 id="title">${name}</h1>`
-  const row=([name,tag,img,en,zh,url])=>`<a class="project" href="${url}" ${url.startsWith('#')?'':'target="_blank" rel="noopener"'}>
+  const byline=(authors,type)=>{
+    const names=authors.map(author=>{
+      const coFirst=author.endsWith('*')
+      const name=coFirst?author.slice(0,-1):author
+      const display=name==='Tianyu Zhang'?`<strong>${name}</strong>`:name
+      return coFirst?`${display}<sup title="${pick('Co-first author','共同第一作者')}">*</sup>`:display
+    })
+    const prefix=type==='patent'?pick('Inventors · ','发明人 · '):''
+    return `<p class="authors">${prefix}${names.join(', ')}</p>`
+  }
+  const row=([name,tag,img,en,zh,url,authors,type])=>`<a class="project" href="${url}" ${url.startsWith('#')?'':'target="_blank" rel="noopener"'}>
     ${img?`<img alt="" src="images/${img}" loading="lazy">`:''}
-    <div><small>${tag}</small><h2>${name} ${url.startsWith('#')?'→':'↗'}</h2><p>${pick(en,zh)}</p></div></a>`
+    <div><small>${tag}</small><h2>${name} ${url.startsWith('#')?'→':'↗'}</h2>
+      ${authors?byline(authors,type):''}
+      <p>${pick(en,zh)}</p></div></a>`
   if(key==='tablet'||key==='geist'){
     const geist=key==='geist'
     const works=geist?[

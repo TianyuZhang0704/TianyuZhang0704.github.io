@@ -110,7 +110,15 @@ Undergraduate Research Assistant
 </div>
 </div>
 
-<span class='anchor' id='-publications'></span>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge badge-above">Findings of EMNLP 2026</div><img src='images/emnlp-prisma.png' alt="PRISMA flow diagram showing how 83 publications were selected for the review" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[A Systematic Review of Analogy Generation and Evaluation: Methods, Metrics, and Challenges](https://aclanthology.org/2026.findings-emnlp.463/)
+
+Shutong Wu<sup title="Co-first author">*</sup>, **Tianyu Zhang**<sup title="Co-first author">*</sup>, Hecong Wang, Yang Lu, Jiankun Yang, Jiamu Tang, Zhen Bai
+
+</div>
+</div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">CHI 2026</div><img src='images/capability.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">

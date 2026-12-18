@@ -59,6 +59,7 @@
         > div {
             position: relative;
             width: 100%;
+            max-width: 200px;
         }
 
         img {
@@ -77,6 +78,13 @@
         order: 1;
     }
     
+    @media (max-width: $medium - 1px) {
+        .paper-box-image,
+        .paper-box-image + .paper-box-text {
+            flex-basis: 100%;
+        }
+    }
+
     @include breakpoint($medium) {
         .paper-box-image{
             justify-content: left;
@@ -128,6 +136,12 @@ h1:before, .anchor:before {
     color: white;
     background-color: #7aaec6;
     font-size: .8em;
+
+    &.badge-above {
+        position: static;
+        display: inline-block;
+        margin-bottom: .4em;
+    }
 }
 
 .creative-gallery {
