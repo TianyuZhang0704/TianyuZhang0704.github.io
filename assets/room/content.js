@@ -4,7 +4,7 @@ const startTime='1.584'
 const museVideo='O2IuJPh6h_A'
 const github='https://github.com/TianyuZhang0704'
 const scholar='https://scholar.google.com/citations?user=XLjLBDsAAAAJ&hl=en'
-const cv='https://drive.google.com/drive/folders/1bK2AhYfIq_D8YdATOqveLcIazAI7DLXt'
+const cv='https://drive.google.com/file/d/1wQ1gA6Gutwp6uokTr-V1Z9uab4s3bOpw/view?usp=sharing'
 const focusAward='https://www.rochester.edu/newscenter/december-2026-faculty-awards-accolades-737812/'
 
 export const labels={
