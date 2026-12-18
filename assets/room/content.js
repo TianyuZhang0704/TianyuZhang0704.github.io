@@ -119,8 +119,7 @@ export function content(key,cn,showRecording=false){
   }
   if(key==='games')return heading(pick('Game design & development','游戏设计与开发'),pick('My games','我的游戏作品'))+
     games.map(row).join('')+link(github+'/TianyuZhang0704.github.io',pick('Portfolio on GitHub','个人网站源码'))
-  if(key==='research')return heading(pick('University of Rochester','罗切斯特大学'),pick('HCI research','人机交互研究'))+
-    `<p>${pick('I’m a computer science PhD candidate at the University of Rochester, advised by Prof. Yukang Yan. I study how people perceive, interact and collaborate in AR and VR. I earned my Honours BSc in Computer Science at the University of Toronto.','我在罗切斯特大学攻读计算机科学博士学位，导师是 Yukang Yan 教授。我的研究关注人们如何在增强现实和虚拟现实中感知、交互与协作。本科毕业于多伦多大学，获计算机科学荣誉理学学士学位。')}</p>`+
+  if(key==='research')return `<h1 id="title">${label('research')}</h1>`+
     link(scholar,'Google Scholar')+link(cv,pick('CV','简历'))+link('profile.html#-publications',pick('Full citations','论文与作者'))+
     papers.map(row).join('')+link(focusAward,pick('FocusAdapt award','FocusAdapt 获奖报道'))
   if(key==='about')return `<img class="portrait" src="images/headshot.jpg" alt="">`+
