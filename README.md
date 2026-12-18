@@ -1,3 +1,15 @@
+# Tianyu Zhang’s room
+
+Run `bundle exec jekyll serve` and open http://localhost:4000/. Use the hostname for local testing because the Muse YouTube embed can fail on the numeric loopback address. GitHub Pages serves `index.html` as the home page and builds the original academic profile from `_pages/about.md` at `/profile.html`.
+
+- Edit the bilingual project descriptions, links and object stories in `assets/room/content.js`. The publication list is curated. It does not refresh from Scholar automatically.
+- The bass and piano open a shared Google Drive video. Change `recording` and `startTime` in `assets/room/content.js` to replace the performance. The player loads only when opened.
+- The tablet opens the five Blender and 3DCoat renders from [3DModelingPortfolio](https://github.com/TianyuZhang0704/3DModelingPortfolio). Update the local copies in `images/` and the `works` list in `assets/room/content.js` when the portfolio changes.
+- Arrange the room in `assets/room/room.js`. The cat, chair, bass and racing cockpit have separate model files. Screen artwork lives in `art.js`.
+- Update the 3D hotspots in `view.js` if you move a model's local origin. For browsers without WebGL, keep the static renders `room.webp` and `room-dark.webp` and their percentage positions in `main.js` in sync.
+- Three.js r160 and Space Grotesk are served locally with their license files in `assets/room/`. No Node build is required.
+
+## Original academic template
 
 <h1 align="center">
 AcadHomepage

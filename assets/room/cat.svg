@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 106" fill="#fffdf7" stroke="#302b30" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+  <title>White cat with studio headphones and a bass</title>
+  <defs>
+    <radialGradient id="burst" cx=".43" cy=".58" r=".59">
+      <stop stop-color="#ffc863"/>
+      <stop offset=".58" stop-color="#e78939"/>
+      <stop offset="1" stop-color="#8f4226"/>
+    </radialGradient>
+  </defs>
+  <!-- Headband and suspension strap -->
+  <path fill="none" d="M7 50C7-12 93-15 93 49M12 49C12-3 88-5 88 46"/>
+  <path d="M21 93Q15 59 49 56Q84 55 90 88L68 97Z"/>
+  <!-- Ears and cheeks -->
+  <path d="M18 37Q13 24 16 13Q19 8 36 21Q48 17 62 20Q79 6 82 10Q86 20 81 35Q89 43 85 53L88 56L81 58Q75 71 51 71Q27 72 18 60L12 58L15 54Q10 44 18 37Z"/>
+  <g stroke="none">
+    <path fill="#f3b8ae" d="M21 32L31 24Q25 18 20 17Q19 24 21 32M68 23L78 30Q80 23 78 15Q73 16 68 23"/>
+    <path fill="#dedbd5" d="M38 23L44 22L43 31ZM47 22H53L50 34ZM56 22L62 22L57 31Z"/>
+    <path fill="#302b30" d="M28 40Q43 39 43 50Q29 54 28 40M71 38Q70 52 56 49Q56 39 71 38"/>
+    <path fill="#f9bcb0" d="M29 54h8v3h-8zM63 53h8v3h-8z"/>
+    <circle cx="33" cy="44" r="1.8"/><circle cx="61" cy="43" r="1.8"/>
+  </g>
+  <path fill="#e49e92" stroke-width="1.9" d="M45.5 53Q49 51 54 53L50 57Z"/>
+  <path fill="none" stroke-width="2.2" d="M44 60Q48 61 50 57Q52 61 56 60"/>
+  <!-- Studio ear cups -->
+  <g fill="#37353d">
+    <rect x="3" y="35" width="14" height="26" rx="6" transform="rotate(-9 10 48)"/>
+    <rect x="82" y="33" width="14" height="26" rx="6" transform="rotate(9 89 46)"/>
+    <path stroke="#827e87" stroke-width="2.5" d="M7 41L9 53M92 39L90 51"/>
+  </g>
+  <!-- Sunburst four-string bass -->
+  <g transform="rotate(-9 58 84)">
+    <path fill="url(#burst)" d="M8 82C10 72 21 68 31 69C38 69 38 62 50 64Q57 66 49 72Q45 76 54 79V88C44 91 56 95 49 98C42 101 39 94 34 97C20 103 6 98 8 82Z"/>
+    <path fill="#fff1cf" stroke="none" d="M28 78Q39 76 41 71Q40 79 50 82L44 92Q32 86 27 92Z"/>
+    <path fill="#42363a" d="M43 79H94V89H43Z"/>
+    <path stroke="#c9ab81" stroke-width="1.8" d="M53 81V87M64 81V87M74 81V87M83 81V87"/>
+    <path fill="#f5b564" d="M92 78L104 75Q111 75 108 85L104 89H92Z"/>
+    <path d="M96 77V74M102 76V73M21 79V89M33 78V90"/>
+    <path stroke="#f9e6bd" stroke-width="1.15" d="M22 80.5H94M22 83H94M22 85.5H94M22 88H94"/>
+  </g>
+  <path d="M28 66C15 67 7 82 15 87C24 92 26 80 34 76"/>
+  <path d="M72 85Q67 76 75 75Q79 71 83 75Q91 73 89 83C87 94 76 94 72 85Z"/>
+  <path stroke-width="2" d="M76 76L77 80M83 76V79"/>
+</svg>
