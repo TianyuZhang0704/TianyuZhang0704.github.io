@@ -49,8 +49,16 @@ header button,footer button,nav,.camera{pointer-events:auto}
 #identity img{filter:drop-shadow(0 3px 3px #4f3e3614)}
 .tools,nav,.camera,aside{display:flex;align-items:center}
 .tools{gap:12px}
-.tools button,nav,.camera{background:var(--glass);border:var(--line);border-radius:99px;backdrop-filter:blur(18px);box-shadow:0 3px 10px #42366808}
+.tools>button,.appearance,nav,.camera{background:var(--glass);border:var(--line);border-radius:99px;backdrop-filter:blur(18px);box-shadow:0 3px 10px #42366808}
 .tools button{height:42px;padding:0 18px;font-size:14px}
+.appearance{position:relative;display:flex;align-items:center}
+.appearance button{height:40px;border-radius:99px}
+#locate{position:relative;color:var(--muted);width:36px;padding:0 3px 0 0}
+#locate:before{content:"";position:absolute;left:0;top:25%;height:50%;border-left:var(--line)}
+#locate svg{width:17px;height:17px}
+#locate[aria-pressed=true] svg{fill:var(--heading);fill-rule:evenodd;color:var(--heading)}
+#locate[hidden]{display:none}
+#location-status:not(:empty){position:absolute;top:calc(100% + 8px);right:0;width:max-content;max-width:85vw;font-size:13px;padding:8px 12px;border:var(--line);border-radius:12px;background:var(--glass)}
 #theme{position:relative;gap:0;padding:3px;isolation:isolate}
 #theme span{width:34px;display:grid;place-items:center;color:var(--muted)}
 #theme svg{width:18px;height:18px}
@@ -141,10 +149,13 @@ noscript{position:fixed;inset:40% 10%;text-align:center}
   #identity small{font-size:11px;letter-spacing:-.15px}
   .tools{gap:6px}
   .tools button{height:36px;padding:0 11px;font-size:13px}
+  .appearance button{height:34px}
+  #locate{width:30px}
   #theme span,#theme:before{width:28px}
   #theme svg{width:16px;height:16px}
   #sound span{display:none}
   #sound[aria-pressed=true]{background:var(--accent)}
+  #sound[aria-pressed=true] s{background:#382e63}
   footer{bottom:max(22px,env(safe-area-inset-bottom));justify-content:center}
   nav{width:min(100%,430px);padding:5px;gap:2px;border-radius:24px}
   nav button{height:58px;border-radius:19px;flex:1;flex-direction:column;gap:4px;padding:0 5px;font-size:12px}

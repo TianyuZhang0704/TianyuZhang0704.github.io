@@ -7,9 +7,9 @@
 <title>Tianyu Zhang · My Room</title>
 <meta name="description" content="Explore Tianyu Zhang’s interactive 3D room. Games, HCI research, AR/VR, art and music at the University of Rochester.">
 <script>
-  try {
-    if (localStorage.getItem('room-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
-  } catch {}
+  // Match the local clock before the more precise daylight calculation loads.
+  const hour = new Date().getHours()
+  if (hour < 6 || hour >= 18) document.documentElement.dataset.theme = 'dark'
 </script>
 <link rel="stylesheet" href="assets/room/style.css">
 <link rel="icon" href="assets/room/cat.svg">
@@ -26,10 +26,14 @@
     <span><b>Tianyu Zhang</b><small data-label="role">Researcher &amp; Game Designer</small></span>
   </button>
   <div class="tools">
-    <button id="sound" aria-pressed="false"><i><s></s><s></s><s></s><s></s><s></s></i><span data-label="sound">Sound off</span></button>
-    <button id="theme" role="switch" aria-checked="false" aria-label="Dark mode">
-      <span data-icon="sun"></span><span data-icon="moon"></span>
-    </button>
+    <button id="sound" aria-pressed="true"><i><s></s><s></s><s></s><s></s><s></s></i><span data-label="on">Sound on</span></button>
+    <div class="appearance">
+      <button id="theme" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span data-icon="sun"></span><span data-icon="moon"></span>
+      </button>
+      <button id="locate" data-icon="locate" aria-label="Use my location for sunrise and sunset"></button>
+      <output id="location-status" aria-live="polite"></output>
+    </div>
   </div>
 </header>
 <footer>

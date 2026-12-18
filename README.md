@@ -6,6 +6,8 @@ Run `bundle exec jekyll serve` and open http://localhost:4000/. Use the hostname
 - The bass and piano open a shared Google Drive video. Change `recording` and `startTime` in `assets/room/content.js` to replace the performance. The player loads only when opened.
 - The tablet opens the five Blender and 3DCoat renders from [3DModelingPortfolio](https://github.com/TianyuZhang0704/3DModelingPortfolio). Update the local copies in `images/` and the `works` list in `assets/room/content.js` when the portfolio changes.
 - Arrange the room in `assets/room/room.js`. The cat, chair, bass and racing cockpit have separate model files. Screen artwork lives in `art.js`.
+- Background music starts on page load when the browser allows it, or on the first interaction. The sound button controls the music for this visit.
+- Each visit starts with automatic lighting. `daylight.js` computes sunrise and sunset locally using the device clock and the representative city for its time zone from `zones.js` (IANA tzdb). Unknown zones use 06:00–18:00 for daylight. The location pin lets visitors opt into using their device coordinates. The site keeps those coordinates in memory only.
 - Update the 3D hotspots in `view.js` if you move a model's local origin. For browsers without WebGL, keep the static renders `room.webp` and `room-dark.webp` and their percentage positions in `main.js` in sync.
 - Three.js r160 and Space Grotesk are served locally with their license files in `assets/room/`. No Node build is required.
 

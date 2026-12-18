@@ -1,9 +1,11 @@
 import {labels,content,collection} from './content.js'
-import {play,toggleMusic,muteMusic} from './audio.js'
+import {initMusic,play,toggleMusic,muteMusic} from './audio.js'
+import {followDaylight} from './daylight.js'
 const $=selector=>document.querySelector(selector)
 const icons={
   sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
   moon:'M21 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z',
+  locate:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
   room:'M12 2 2.8 7.1v9.8L12 22l9.2-5.1V7.1L12 2Zm0 20V12L3 7m9 5 9-5M7.5 4.6l9 4.9',
   games:'M8 6h8c3 0 4.1 1.4 5.1 6.3s.7 6.6-1.4 6.6c-1.6 0-3.1-2.1-4.7-3.4H9c-1.6 1.3-3.1 3.4-4.7 3.4-2.1 0-2.4-1.7-1.4-6.6S5 6 8 6Zm-2 5h4M8 9v4m7-1h.2m2-2h.2',
   research:'M1 9 12 4l11 5-11 5L1 9Zm4 2v5q7 6 14 0v-5m3-1v6',
@@ -16,8 +18,8 @@ document.querySelectorAll('[data-icon]').forEach(el=>{
   el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[el.dataset.icon]}"/></svg>`
 })
 const cn=navigator.language.startsWith('zh')
-let sound=false,view
-let dark=document.documentElement.dataset.theme==='dark'
+let sound=initMusic(),view
+let dark,night,manual=false,usingLocation=false
 const label=k=>labels[k][Number(cn)]
 const dialog=$('dialog')
 function translate(){
@@ -40,19 +42,56 @@ function translate(){
   view?.translate()
 }
 translate()
-function applyTheme(){
+const locate=$('#locate')
+locate.hidden=!navigator.geolocation
+function applyTheme(next){
+  const changed=next!==dark
+  dark=next
   const theme=dark?'dark':'light'
   document.documentElement.dataset.theme=theme
   $('meta[name="theme-color"]').content=dark?'#100f22':'#fafafc'
   $('#theme').setAttribute('aria-checked',dark)
-  $('#theme').title=dark?(cn?'切换到浅色模式':'Switch to light mode'):(cn?'切换到深色模式':'Switch to dark mode')
-  view?.setDark(dark)
+  const action=dark?(cn?'切换到浅色模式':'Switch to light mode'):(cn?'切换到深色模式':'Switch to dark mode')
+  $('#theme').title=manual?action:(cn?'自动 · ':'Auto · ')+action
+  locate.setAttribute('aria-pressed',usingLocation&&!manual)
+  locate.title=usingLocation&&!manual
+    ?(cn?'按设备时区估算日出日落':'Estimate sunrise and sunset from my time zone')
+    :(cn?'按我的位置跟随日出日落':'Use my location for sunrise and sunset')
+  locate.setAttribute('aria-label',locate.title)
+  if(changed)view?.setDark(dark)
 }
-applyTheme()
+const daylight=followDaylight((isNight,located)=>{
+  if(night===isNight&&usingLocation===located)return
+  night=isNight
+  usingLocation=located
+  if(dark===night)manual=false
+  if(!manual)applyTheme(night)
+})
 $('#theme').onclick=()=>{
-  dark=!dark
-  applyTheme()
-  try{localStorage.setItem('room-theme',document.documentElement.dataset.theme)}catch{}
+  const next=!dark
+  manual=next!==night
+  applyTheme(next)
+}
+let noticeTimer
+function locationNotice(message){
+  const status=$('#location-status')
+  status.textContent=message
+  clearTimeout(noticeTimer)
+  noticeTimer=setTimeout(()=>status.textContent='',3200)
+}
+locate.onclick=()=>{
+  if(usingLocation&&!manual){
+    daylight.useTimeZone()
+    locationNotice(cn?'已按设备时区估算日出日落':'Using your time zone for sunrise and sunset')
+    return
+  }
+  manual=false
+  applyTheme(night)
+  daylight.locate(ok=>{
+    if(!manual)locationNotice(ok
+      ?(cn?'已按当前位置跟随日出日落':'Following sunrise and sunset at your location')
+      :(cn?'无法获取位置，已按设备时区估算':'Location unavailable. Using your time zone.'))
+  })
 }
 $('#sound').onclick=()=>{sound=toggleMusic();translate()}
 function highlight(key){
