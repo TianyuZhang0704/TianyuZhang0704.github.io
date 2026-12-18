@@ -94,7 +94,8 @@ function setupGallery(){
 }
 function open(key,mode){
   if(key==='room'){view?.reset();return}
-  highlight(key in collection||key==='tablet'?'room':key)
+  const sectionKey=key==='geist'?'games':key
+  highlight(sectionKey in collection||sectionKey==='tablet'?'room':sectionKey)
   dialog.onkeydown=null
   const recording=['bass','piano','muse'].includes(key)&&mode!=='inspect'
   const inspect=key in collection&&!recording
@@ -103,7 +104,7 @@ function open(key,mode){
   dialog.classList.toggle('concert',recording)
   dialog.classList.toggle('detail',inspect)
   dialog.dataset.key=key
-  if(key==='tablet')setupGallery()
+  if(dialog.querySelector('.gallery'))setupGallery()
   if(!dialog.open)dialog.showModal()
   dialog.scrollTop=0
   if(inspect){
@@ -118,11 +119,20 @@ dialog.onclose=()=>{
   if(dialog.open)return
   // Hiding a dialog alone would leave its cross-origin video playing.
   dialog.querySelector('iframe')?.remove()
+  if(location.hash==='#geist'||location.hash==='#games')history.replaceState(null,'',location.pathname+location.search)
   muteMusic(false)
   highlight('room')
 }
 $('#close').onclick=()=>dialog.close()
 dialog.onclick=e=>{
+  const local=e.target.closest('a[href="#geist"],a[href="#games"]')
+  if(local&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+    e.preventDefault()
+    history.replaceState(null,'',local.hash)
+    open(routes[local.hash])
+    dialog.querySelector('a[href^="#"]').focus({preventScroll:true})
+    return
+  }
   if(e.target===dialog){
     const {left,right,bottom,top}=dialog.getBoundingClientRect()
     if(e.clientX<left||e.clientX>right||e.clientY<top||e.clientY>bottom)dialog.close()
@@ -134,9 +144,14 @@ dialog.onclick=e=>{
     open(keys[(keys.indexOf(dialog.dataset.key)+Number(e.target.dataset.step)+keys.length)%keys.length],'inspect')
   }
 }
-const routes={'#about-me':'about','#-educations':'research','#-publications':'research','#-creative-work':'games'}
-if(routes[location.hash])open(routes[location.hash])
-else if(location.hash==='#-honors-and-awards')location.replace('profile.html'+location.hash)
+const routes={'#geist':'geist','#games':'games','#about-me':'about','#-educations':'research','#-publications':'research','#-creative-work':'games'}
+function followHash(){
+  if(routes[location.hash])open(routes[location.hash])
+  else if(location.hash==='#-honors-and-awards')location.replace('profile.html'+location.hash)
+  else if(!location.hash&&dialog.open)dialog.close()
+}
+window.addEventListener('hashchange',followHash)
+followHash()
 try{
   const {initView}=await import('./view.js')
   view=initView(open,label)

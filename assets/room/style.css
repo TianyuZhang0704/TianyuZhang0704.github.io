@@ -188,11 +188,14 @@ noscript{position:fixed;inset:40% 10%;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-dialog[data-key="tablet"]{width:min(990px,94vw);max-height:92dvh;padding-bottom:24px}
-dialog[data-key="tablet"] section{margin-top:-20px}
+dialog:is([data-key="tablet"],[data-key="geist"]){width:min(990px,94vw);max-height:92dvh;padding-bottom:24px}
+dialog:is([data-key="tablet"],[data-key="geist"]) section{margin-top:-20px}
 .gallery .full-art{display:block;margin:0;padding:0;border:0;border-radius:14px;background:#151923;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:zoom-in}
 .full-art img,.thumbs img{display:block;width:100%;height:auto}
-.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 18px}
+.thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin:14px 0 18px}
+dialog[data-key="geist"] .full-art img{aspect-ratio:16/9;max-height:49dvh;object-fit:contain}
+dialog[data-key="geist"] .thumbs{max-width:520px;margin-inline:auto}
+dialog[data-key="geist"] .thumbs img{aspect-ratio:2;height:auto;object-fit:cover}
 .thumbs button{border-radius:8px;opacity:.65;overflow:hidden}
 .thumbs button:hover,.thumbs [aria-pressed=true]{opacity:1}
 .thumbs [aria-pressed=true]{outline:3px solid var(--heading);outline-offset:2px}
@@ -202,7 +205,7 @@ dialog[data-key="tablet"] section{margin-top:-20px}
 .art-controls button:hover{background:var(--accent);color:#332861}
 .art-controls output{min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
 @media(max-width:760px){
-  dialog[data-key="tablet"] section{padding:0 14px;margin-top:0}
+  dialog:is([data-key="tablet"],[data-key="geist"]) section{padding:0 14px;margin-top:0}
   .thumbs{gap:7px}
   .thumbs img{height:46px;object-fit:cover}
   .art-controls{gap:5px}

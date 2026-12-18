@@ -4,11 +4,11 @@ const startTime='1.584'
 const museVideo='O2IuJPh6h_A'
 const github='https://github.com/TianyuZhang0704'
 const scholar='https://scholar.google.com/citations?user=XLjLBDsAAAAJ&hl=en'
-const cv='https://drive.google.com/file/d/1VPnnW7329-FEPDK-01eGU1ehQ3xoS5FI/view?usp=sharing'
+const cv='https://drive.google.com/drive/folders/1bK2AhYfIq_D8YdATOqveLcIazAI7DLXt'
 const focusAward='https://www.rochester.edu/newscenter/december-2026-faculty-awards-accolades-737812/'
 
 export const labels={
-  role:['HCI Researcher & Game Designer','人机交互研究者 · 游戏设计师'],
+  role:['Researcher & Game Designer','研究者 · 游戏设计师'],
   room:['My Room','小房间'],games:['Games','游戏作品'],research:['Research','科研'],about:['About Me','关于我'],
   help:['Drag to rotate · Click to explore','拖动旋转 · 点击探索'],touch:['Swipe to rotate · Tap to explore','滑动旋转 · 轻触探索'],
   sound:['Sound off','声音关'],on:['Sound on','声音开'],
@@ -22,6 +22,10 @@ export const labels={
 
 // Store both translations beside the source links so each card stays in sync.
 const games=[
+  ['GEIST','Unreal Engine 5.7 · C++','geist/Title.png',
+    'You wake up underground as E-1024, a four-legged robot. Repair circuits and explore the rooms still lit along the way to the surface in this third-person adventure.',
+    '在这款单人第三人称探索游戏中，你将扮演从地下充电舱醒来的四足机器人 E-1024。修复电路，探索仍亮着灯的房间，寻找通往地表的路。',
+    '#geist'],
   ['Reminiscence','Unity · Windows / macOS','Reminiscence.png',
     'Vini finds a box of damaged VHS tapes in his old room. In this single-player puzzle game, you piece together his childhood memories and make choices that shape his story.',
     'Vini 在旧房间发现了一箱损坏的 VHS 录像带。在这款单人叙事解谜游戏里，你要拼起他的童年记忆，每一次选择都会影响故事的走向。',
@@ -76,28 +80,40 @@ export function content(key,cn,showRecording=false){
   const label=k=>labels[k][Number(cn)]
   const link=(url,name)=>`<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`
   const heading=(category,name)=>`<small>${category}</small><h1 id="title">${name}</h1>`
-  const row=([name,tag,img,en,zh,url])=>`<a class="project" href="${url}" target="_blank" rel="noopener">
+  const row=([name,tag,img,en,zh,url])=>`<a class="project" href="${url}" ${url.startsWith('#')?'':'target="_blank" rel="noopener"'}>
     ${img?`<img alt="" src="images/${img}" loading="lazy">`:''}
-    <div><small>${tag}</small><h2>${name} ↗</h2><p>${pick(en,zh)}</p></div></a>`
-  if(key==='tablet'){
-    const works=[
+    <div><small>${tag}</small><h2>${name} ${url.startsWith('#')?'→':'↗'}</h2><p>${pick(en,zh)}</p></div></a>`
+  if(key==='tablet'||key==='geist'){
+    const geist=key==='geist'
+    const works=geist?[
+      ['Title','GEIST title screen overlooking District 07','GEIST 主菜单与第七区的城市废墟'],
+      ['Hall','E-1024 in the sunlit central hall','E-1024 穿过光束下的中央大厅'],
+      ['Departure','The exit to District 07 opens onto a dust storm','第七区出口外的橙色沙尘']
+    ]:[
       [1,'Figures on a walkway facing rows of machines','栈道上的人影面对成排机械'],
       [2,'Aerial view of the industrial platforms','从上方俯瞰交错的工业平台'],
       [3,'A lone figure across from two mechanical arms','雾中，一人与两座机械臂相对'],
       [8,'A spacecraft between illuminated ribs','飞船穿过明亮的肋状结构'],
       [9,'A formation of ships beyond a lit gateway','光门外的飞船编队']
     ]
+    const imagePath=id=>geist?`images/geist/${id}.png`:`images/3D_modeling${id}.jpg`
     const thumbs=works.map(([id,en,zh],i)=>
-      `<button aria-pressed="${i===0}"><img src="images/3D_modeling${id}.jpg" alt="${pick(en,zh)}"></button>`).join('')
-    return heading('Blender · 3DCoat',pick('3D Modeling Portfolio','三维建模作品集'))+
+      `<button aria-pressed="${i===0}"><img src="${imagePath(id)}" alt="${pick(en,zh)}"></button>`).join('')
+    const galleryTitle=geist
+      ?heading('District 07 · Act I','GEIST')
+      :heading('Blender · 3DCoat',pick('3D Modeling Portfolio','三维建模作品集'))
+    const galleryLink=geist
+      ?`<a href="#games">← ${pick('All games','全部游戏')}</a>`
+      :link(github+'/3DModelingPortfolio',pick('View on GitHub','在 GitHub 查看'))
+    return galleryTitle+
       `<div class="gallery">
         <a class="full-art" target="_blank" rel="noopener" title="${pick('Open full resolution','打开原图')}"><img width="1920" height="800" alt=""></a>
         <div class="thumbs">${thumbs}</div>
         <div class="art-controls">
-          <div>${link(github+'/3DModelingPortfolio',pick('View on GitHub','在 GitHub 查看'))}</div>
-          <button data-slide="-1" aria-label="${pick('Previous artwork','上一张')}">‹</button>
+          <div>${galleryLink}</div>
+          <button data-slide="-1" aria-label="${pick('Previous image','上一张')}">‹</button>
           <output></output>
-          <button data-slide="1" aria-label="${pick('Next artwork','下一张')}">›</button>
+          <button data-slide="1" aria-label="${pick('Next image','下一张')}">›</button>
         </div>
       </div>`
   }
@@ -109,7 +125,7 @@ export function content(key,cn,showRecording=false){
     papers.map(row).join('')+link(focusAward,pick('FocusAdapt award','FocusAdapt 获奖报道'))
   if(key==='about')return `<img class="portrait" src="images/headshot.jpg" alt="">`+
     heading('Rochester, NY','Tianyu Zhang')+
-    `<p>${pick('I’m a PhD candidate in computer science at the University of Rochester. I work on human-computer interaction in AR and VR. Before Rochester, I studied computer science at the University of Toronto, focusing on AI and game design.','我在罗切斯特大学攻读计算机科学博士学位，研究增强现实和虚拟现实中的人机交互。此前我在多伦多大学学习计算机科学，方向是人工智能与游戏设计。')}</p>
+    `<p>${pick('I’m a master’s student in computer science at the University of Rochester. I work on human-computer interaction in AR and VR. Before Rochester, I studied computer science at the University of Toronto, focusing on AI and game design.','我在罗切斯特大学攻读计算机科学硕士学位，研究增强现实和虚拟现实中的人机交互。此前我在多伦多大学学习计算机科学，方向是人工智能与游戏设计。')}</p>
     <p>${pick('Outside the lab, I make games, draw, play bass and spend time in the racing seat. The two monitors in this room open my game projects and research.','在实验室之外，我做游戏、画画、弹贝斯，也玩模拟赛车。房间里的两台显示器分别通往我的游戏作品和科研项目。')}</p>`+
     link('mailto:tianyu.zhang@rochester.edu','tianyu.zhang@rochester.edu')+link(github,'GitHub')+link('https://www.linkedin.com/in/tianyu-zhang-869b621bb/','LinkedIn')+link(cv,pick('CV','简历'))+link('profile.html',pick('Academic profile','学术主页'))+link(github+'/ArtPorfolio',pick('Art portfolio','绘画作品'))
   const [category,zhCategory,en,zh]=collection[key]
