@@ -21,7 +21,7 @@ I am a third-year PhD candidate at <a href='https://www.rochester.edu/'><strong>
 
 I obtained my bachelor's degree in Computer Science from University of Toronto. During my undergraduate studies, I was a research assistant at <a href='https://www.dgp.toronto.edu/'><strong>Dynamic Graphics Project Lab</strong></a> under the supervision of <a href='https://www.tovigrossman.com/'><strong>Professor Tovi Grossman</strong></a> and <a href='https://ludwigsidenmark.com/'><strong>Dr. Ludwig Sidenmark</strong></a> and at <a href='https://www.eecg.utoronto.ca/~shuruiz/forcolab/'><strong>Forcolab</strong></a> with <a href='https://www.eecg.utoronto.ca/~shuruiz/'><strong>Professor Shurui Zhou</strong></a>. I also gained industry experience as an assistant engineer at **Huawei Human Machine Interaction Lab**.
 
-<a href='https://drive.google.com/file/d/1v11n7xDh_Bub01J7-2o_EbWgg9hOQk5x/view?usp=sharing'>CV</a>
+<a href='https://drive.google.com/file/d/19oID4B_kLyEYdmsBd5vvFM-A7zXUHEJS/view?usp=sharing'>CV</a>
 <!-- \| <a href='https://tianyuzhangartportfolio.wordpress.com/'>Art Portfolio</a> -->
 
 <!-- My research interest includes neural machine translation and computer vision. I have published more than 100 papers at the top international AI conferences with total <a href='https://scholar.google.com/citations?user=DhtAFkwAAAAJ'>google scholar citations <strong><span id='total_cit'>260000+</span></strong></a> (You can also use google scholar badge <a href='https://scholar.google.com/citations?user=DhtAFkwAAAAJ'><img src="https://img.shields.io/endpoint?url={{ url | url_encode }}&logo=Google%20Scholar&labelColor=f6f6f6&color=9cf&style=flat&label=citations"></a>). -->
@@ -99,6 +99,20 @@ Undergraduate Research Assistant
 # Publications 
 
 <span class='anchor' id='-publications'></span>
+
+<div class='paper-box' id='embodyverse'>
+<div class='paper-box-image'><div>
+  <div class="badge badge-above">CHI 2027 · Accepted</div>
+  <a class="image-popup" href="images/embodyverse.webp"><img src="images/embodyverse.webp" alt="EmboDyverse virtual hands and object feedback in VR games and a virtual gym" width="100%"></a>
+</div></div>
+<div class='paper-box-text' markdown="1">
+
+EmboDyverse: Investigating Effects of Virtual Hands Representations and Object Feedback on Sense of Embodiment
+
+**Tianyu Zhang**, Yang Lu, Jiankun Yang, Yukang Yan
+
+</div>
+</div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">UIST 2026 Poster</div><img src='images/FocusAdapt.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">

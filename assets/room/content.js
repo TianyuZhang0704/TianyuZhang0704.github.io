@@ -4,7 +4,7 @@ const startTime='1.584'
 const museVideo='O2IuJPh6h_A'
 const github='https://github.com/TianyuZhang0704'
 const scholar='https://scholar.google.com/citations?user=XLjLBDsAAAAJ&hl=en'
-const cv='https://drive.google.com/file/d/1v11n7xDh_Bub01J7-2o_EbWgg9hOQk5x/view?usp=sharing'
+const cv='https://drive.google.com/file/d/19oID4B_kLyEYdmsBd5vvFM-A7zXUHEJS/view?usp=sharing'
 const focusAward='https://www.rochester.edu/newscenter/december-2026-faculty-awards-accolades-737812/'
 
 export const labels={
@@ -40,6 +40,11 @@ const games=[
     github+'/DoodleJump']
 ]
 const papers=[
+  ['EmboDyverse',['CHI 2027 · Accepted','CHI 2027 · 已录用'],'embodyverse.webp',
+    'When you squeeze an object in VR, what makes the hand feel like yours? We studied how the hand’s appearance and the object’s response shape that sense of embodiment.',
+    '在 VR 里捏住一个物体时，怎样才会觉得眼前这只手就是自己的？我们研究了虚拟手的外观和物体的反馈如何影响这种具身感。',
+    'profile.html#embodyverse',
+    ['Tianyu Zhang', 'Yang Lu', 'Jiankun Yang', 'Yukang Yan']],
   ['FocusAdapt','UIST 2026 · Best Poster','FocusAdapt.png',
     'How can a headset hide a distraction without hiding something useful? FocusAdapt uses gaze and scene context to decide what stays visible.',
     '头显怎样才能隐藏干扰物，又不遮住有用的东西？FocusAdapt 结合视线和场景信息，决定哪些物体应该留在视野里。','https://doi.org/10.1145/3830397.3841867',
@@ -102,7 +107,7 @@ export function content(key,cn,showRecording=false){
   }
   const row=([name,tag,img,en,zh,url,authors,type])=>`<a class="project" href="${url}" ${url.startsWith('#')?'':'target="_blank" rel="noopener"'}>
     ${img?`<img alt="" src="images/${img}" loading="lazy">`:''}
-    <div><small>${tag}</small><h2>${name} ${url.startsWith('#')?'→':'↗'}</h2>
+    <div><small>${Array.isArray(tag)?pick(...tag):tag}</small><h2>${name} ${url.startsWith('#')?'→':'↗'}</h2>
       ${authors?byline(authors,type):''}
       <p>${pick(en,zh)}</p></div></a>`
   if(key==='tablet'||key==='geist'){
