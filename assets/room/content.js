@@ -95,6 +95,10 @@ export function content(key,cn,showRecording=false){
   const label=k=>labels[k][Number(cn)]
   const link=(url,name)=>`<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`
   const heading=(category,name)=>`<small>${category}</small><h1 id="title">${name}</h1>`
+  const geistHeading=title=>`<div class="geist-heading">
+    <img src="images/engram-studios.png" alt="" width="125" height="106">
+    <div>${title}<span>${pick('By ENGRAM STUDIOS','ENGRAM STUDIOS 出品')}</span></div>
+  </div>`
   const byline=(authors,type)=>{
     const names=authors.map(author=>{
       const coFirst=author.endsWith('*')
@@ -105,11 +109,14 @@ export function content(key,cn,showRecording=false){
     const prefix=type==='patent'?pick('Inventors · ','发明人 · '):''
     return `<p class="authors">${prefix}${names.join(', ')}</p>`
   }
-  const row=([name,tag,img,en,zh,url,authors,type])=>`<a class="project" href="${url}" ${url.startsWith('#')?'':'target="_blank" rel="noopener"'}>
-    ${img?`<img alt="" src="images/${img}" loading="lazy">`:''}
-    <div><small>${Array.isArray(tag)?pick(...tag):tag}</small><h2>${name} ${url.startsWith('#')?'→':'↗'}</h2>
-      ${authors?byline(authors,type):''}
-      <p>${pick(en,zh)}</p></div></a>`
+  const row=([name,tag,img,en,zh,url,authors,type])=>{
+    const title=`<small>${Array.isArray(tag)?pick(...tag):tag}</small><h2>${name} ${url.startsWith('#')?'→':'↗'}</h2>`
+    return `<a class="project" href="${url}" ${url.startsWith('#')?'':'target="_blank" rel="noopener"'}>
+      ${img?`<img alt="" src="images/${img}" loading="lazy">`:''}
+      <div>${url==='#geist'?geistHeading(title):title}
+        ${authors?byline(authors,type):''}
+        <p>${pick(en,zh)}</p></div></a>`
+  }
   if(key==='tablet'||key==='geist'){
     const geist=key==='geist'
     const works=geist?[
@@ -127,7 +134,7 @@ export function content(key,cn,showRecording=false){
     const thumbs=works.map(([id,en,zh],i)=>
       `<button aria-pressed="${i===0}"><img src="${imagePath(id)}" alt="${pick(en,zh)}"></button>`).join('')
     const galleryTitle=geist
-      ?heading('District 07 · Act I','GEIST')
+      ?geistHeading(heading('District 07 · Act I','GEIST'))
       :heading('Blender · 3DCoat',pick('3D Modeling Portfolio','三维建模作品集'))
     const galleryLink=geist
       ?`<a href="#games">← ${pick('All games','全部游戏')}</a>`

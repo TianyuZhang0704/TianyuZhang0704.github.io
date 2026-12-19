@@ -184,8 +184,9 @@ function piano(g){
 
 // A small original cyberpunk collectible on a display plinth
 function figure(g){
-  cyl(g,0,.047,0,.314,.094,ink)
-  cyl(g,0,.083,0,.319,.022,ice)
+  // Keep the light band below the top of the plinth to avoid coplanar caps.
+  cyl(g,0,.047,0,.262,.094,ink,.262,48)
+  cyl(g,0,.064,0,.266,.022,ice,.266,48)
   for(let s of [-1,1]){
     box(g,s*.107,.23,0,.142,.29,.146,blue,.05).rotation.z=s*.12
     box(g,s*.111,.143,.041,.16,.118,.231,ink,.046)
@@ -209,7 +210,7 @@ function decor(left,right,item){
   shelf(left,1.45,3.29,4.54)
   plant(left,3.384,3.35,.336,.93,true)
   books(left,1.838,3.35,.271,9)
-  figure(item('figure',left,1.172,3.35,.298,-.22))
+  figure(item('figure',left,1.172,3.345,.298,-.22))
   for(let i=0;i<4;i++)box(left,.366,3.396+i*.092,.264,.53,.086,.355,[pink,ivory,steel,0xe48675][i])
   plant(left,-.47,3.35,.386,.82)
   // Pixel heart wall tile

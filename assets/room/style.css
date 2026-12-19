@@ -106,9 +106,16 @@ p{color:var(--body-text);line-height:1.64;font-weight:400;margin-bottom:15px}
 a{text-decoration:none;color:inherit}
 noscript a,section a:not(.project),.notes button{display:inline-block;margin:4px 6px 4px 0;font-size:14px;padding:9px 15px;border:var(--line);background:var(--tint);color:var(--link);border-radius:15px}
 section a:hover,.notes button:hover{color:#fff;background:#6a55a7}
+.geist-heading{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.geist-heading img{width:clamp(82px,12vw,104px);height:auto;border-radius:10px}
+.geist-heading h1{margin:3px 0}
+.geist-heading span{font-size:13px;font-weight:600;color:var(--body-text)}
+.project .geist-heading{flex-direction:row-reverse;justify-content:space-between;gap:10px;margin-bottom:10px}
+.project .geist-heading img{width:clamp(62px,20%,78px);border-radius:8px}
+.project .geist-heading h2{margin:3px 0}
 .project{display:flex;align-items:center;gap:20px;padding:20px 0;border-top:var(--line);margin:12px 0 0;transition:background .15s}
 .project:hover{background:var(--hover);color:var(--link)}
-.project img{width:31%;max-height:144px;object-fit:contain;border-radius:8px}
+.project>img{width:31%;max-height:144px;object-fit:contain;border-radius:8px}
 .project h2{font-size:20px;margin:4px 0 7px;line-height:1.25}
 .project p{font-size:14px;margin:0}
 .project .authors{color:var(--muted);line-height:1.5;margin:0 0 9px}
@@ -166,7 +173,7 @@ noscript{position:fixed;inset:40% 10%;text-align:center}
   .pin:after{width:5px;height:5px}
   section{padding:0 22px}
   .project{flex-wrap:wrap;gap:12px;padding:16px 0}
-  .project img{width:100%;max-height:163px}
+  .project>img{width:100%;max-height:163px}
   .flat #pins{top:49%}
 }
 @media(max-width:760px) and (max-height:730px){
